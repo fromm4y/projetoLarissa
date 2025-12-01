@@ -1,0 +1,239 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Fundo do Mar — informações sobre áreas marinhas protegidas e como preservá-las. Projetos, curiosidades e ações sustentáveis." />
+  <title>Projeto Fundo do Mar — Pérola Azul</title>
+  <link rel="stylesheet" href="style.css">
+  
+<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+
+</head>
+<body>
+  <header role="banner">
+    <div class="container">
+      <div class="brand" aria-label="Identificação do projeto">
+        <div class="logo" aria-hidden="true">PB</div>
+        <div>
+          <div style="font-weight:800">Pérola Azul</div>
+          <div class="team">Projeto: Fundo do Mar — Larissa Mira Silva • Sophia Pereira de Oliveira</div>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação principal">
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#fatos">Fatos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="controls" role="toolbar" aria-label="Controles">
+        <button id="themeToggle" class="btn secondary" aria-pressed="false" aria-label="Alternar modo claro escuro">Modo Escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <article class="hero-card" role="region" aria-labelledby="hero-title">
+        <h1 id="hero-title">Áreas Marinhas</h1>
+        <p style="font-weight:700; margin:0 0 8px 0">O azul do planeta é o que mantém o verde vivo.</p>
+        <p class="lead">O site apresenta informações sobre áreas marinhas protegidas e sua importância para o equilíbrio ambiental. Descubra como preservar os oceanos e participar de ações sustentáveis.</p>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
+          <small style="color:var(--muted)">Equipe: Pérola Azul — Larissa Mira Silva, Sophia Pereira de Oliveira</small>
+        </div>
+
+        <div class="btns">
+          <button id="abrirIA" class="btn" aria-label="Iniciar reconhecimento facial">Reconhecimento Facial</button>
+          <button id="btnAbrirChatbot" class="btn secondary" aria-label="Abrir chatbot">Abrir Chatbot</button>
+          <a href="#fatos" class="btn ghost" role="link">Ver Fatos</a>
+        </div>
+
+      </article>
+
+      <figure class="hero-figure" role="img" aria-label="Imagem principal do fundo do mar">
+        <!-- IMAGEM HERO -->
+        <img src="https://i0.wp.com/www.oeco.org.br/wp-content/uploads/2017/09/Fernando-de-Noronha-Foto-Leandro-Macedo-Gon%C3%A7alves.jpg?resize=640%2C427" alt="Vista subaquática com recife e águas azuis — Fernando de Noronha">
+      </figure>
+    </section>
+
+    <!-- CURIOSIDADES -->
+    <section id="curiosidades" aria-labelledby="curiosidades-title">
+      <h2 id="curiosidades-title">Curiosidades</h2>
+      <div class="icons-list" role="list">
+        <div class="icon-item" role="listitem">
+          <div class="icon" aria-hidden="true">1</div>
+          <div>
+            <h3>Mais de 80% do oceano não foi explorado</h3>
+            <p>A maior parte do fundo do mar permanece desconhecida, como se fosse outro planeta abaixo de nós.</p>
+          </div>
+        </div>
+
+        <div class="icon-item" role="listitem">
+          <div class="icon" aria-hidden="true">2</div>
+          <div>
+            <h3>Pressões esmagadoras nas profundezas</h3>
+            <p>A 10.000 metros de profundidade, a pressão pode ser mais de mil vezes maior que na superfície.</p>
+          </div>
+        </div>
+
+        <div class="icon-item" role="listitem">
+          <div class="icon" aria-hidden="true">3</div>
+          <div>
+            <h3>Bioluminescência</h3>
+            <p>Muitos animais das profundezas brilham no escuro para atrair presas ou se comunicar.</p>
+          </div>
+        </div>
+
+        <div class="icon-item" role="listitem">
+          <div class="icon" aria-hidden="true">4</div>
+          <div>
+            <h3>Cachoeiras submarinas</h3>
+            <p>Correntes frias e densas "caem" por fendas no fundo do mar como verdadeiras cachoeiras.</p>
+          </div>
+        </div>
+
+        <div class="icon-item" role="listitem">
+          <div class="icon" aria-hidden="true">5</div>
+          <div>
+            <h3>Dorsal Mesoatlântica: montanhas submarinas</h3>
+            <p>O maior conjunto de montanhas da Terra está debaixo d'água, com mais de 60.000 km de extensão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FATOS / CIÊNCIA -->
+    <section id="fatos" aria-labelledby="fatos-title">
+      <h2 id="fatos-title">Fatos & Ciência</h2>
+      <div class="fatos-grid">
+        <article class="card" aria-labelledby="f1">
+          <h3 id="f1" class="fato-title">Áreas Marinhas Protegidas (AMPs)</h3>
+          <p class="fato-text">Espaços do oceano com regras de conservação que ajudam a recuperar ecossistemas e proteger espécies ameaçadas.</p>
+        </article>
+
+        <article class="card" aria-labelledby="f2">
+          <h3 id="f2" class="fato-title">Refúgio da Biodiversidade</h3>
+          <p class="fato-text">As AMPs podem aumentar significativamente a abundância de vida marinha dentro de seus limites.</p>
+        </article>
+
+        <article class="card" aria-labelledby="f3">
+          <h3 id="f3" class="fato-title">Escudo Contra Mudanças Climáticas</h3>
+          <p class="fato-text">Manguezais, recifes e pradarias marinhas capturam e armazenam carbono, ajudando a mitigar o aquecimento global.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" aria-labelledby="galeria-title">
+      <h2 id="galeria-title">Galeria</h2>
+      <div class="gallery" role="list">
+        <figure role="listitem">
+          <img src="https://cienciahoje.org.br/wp-content/uploads/2024/03/sao-pedro-jpg.jpeg" alt="Recife com corais coloridos">
+          <figcaption class="caption">Coral saudável no oceano Pacífico</figcaption>
+        </figure>
+
+        <figure role="listitem">
+          <img src="https://conexaoplaneta.com.br/wp-content/uploads/2025/11/areas-marinhas-terao-protecao-ampliada-foto-pixabay.jpg" alt="Praia e área marinha protegida vista do ar">
+          <figcaption class="caption">Área marinha com proteção ampliada</figcaption>
+        </figure>
+
+        <figure role="listitem">
+          <img src="https://jornal.usp.br/wp-content/uploads/2021/08/20210825_corais_oceano.jpg" alt="Formação de corais com peixes ao redor">
+          <figcaption class="caption">Recife de coral e sua vida associada</figcaption>
+        </figure>
+
+        <figure role="listitem">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2he8bgsSYCS0nEVkK5c2ug44v6vIpmU-51w&s" alt="Baleia franca nadando">
+          <figcaption class="caption">Baleia-franca nas águas costeiras</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Perguntas Frequentes</h2>
+
+      <details>
+        <summary>O que são áreas marinhas protegidas?</summary>
+        <p>São regiões do oceano com regras especiais para conservar a vida marinha.</p>
+      </details>
+
+      <details>
+        <summary>Por que precisamos proteger áreas marinhas?</summary>
+        <p>Para preservar espécies, manter o equilíbrio do oceano e garantir recursos para o futuro.</p>
+      </details>
+
+      <details>
+        <summary>Como posso ajudar a proteger as áreas marinhas?</summary>
+        <p>Evitar lixo no mar, consumir peixes de forma responsável e apoiar projetos ambientais locais.</p>
+      </details>
+    </section>
+
+    <!-- CTA -->
+    <section aria-labelledby="cta-title">
+      <div class="cta" role="region" aria-labelledby="cta-title">
+        <div>
+          <h3 id="cta-title" style="margin:0">Quer aprender mais?</h3>
+          <p style="margin:6px 0 0 0">Baixe o material educativo, participe de ações locais ou peça orientação para iniciar um projeto comunitário.</p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center">
+          <a class="btn" href="#galeria">Aprenda mais</a>
+          <a class="btn secondary" href="#faq">Baixar material</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FONTES / CRÉDITOS -->
+    <section aria-labelledby="fontes-title">
+      <h2 id="fontes-title">Fontes & Créditos</h2>
+      <p style="color:var(--muted)">Conteúdo e imagens: ciênciahoje.org.br, O Eco, Conexão Planeta, Jornal USP, bancos de imagens públicos. Links usados no projeto:</p>
+      <ul>
+        <li><a href="https://cienciahoje.org.br/wp-content/uploads/2024/03/sao-pedro-jpg.jpeg">cienciahoje.org.br — São Pedro (imagem)</a></li>
+        <li><a href="https://i0.wp.com/www.oeco.org.br/wp-content/uploads/2017/09/Fernando-de-Noronha-Foto-Leandro-Macedo-Gon%C3%A7alves.jpg">oeco.org.br — Fernando de Noronha</a></li>
+        <li><a href="https://conexaoplaneta.com.br/wp-content/uploads/2025/11/areas-marinhas-terao-protecao-ampliada-foto-pixabay.jpg">conexaoplaneta.com.br — Área marinha</a></li>
+        <li>Outras imagens e informações: Jornal USP, Globo, imagens de domínio público.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- CHATBOT ASIDE (modal deslizante) -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+    <df-messenger
+      intent="WELCOME"
+      chat-title="Chatbot-IA"
+      agent-id="7e9ea28d-fc2a-4f18-a435-1d31267d9a34"
+      language-code="pt-br">
+    </df-messenger>
+
+  <footer role="contentinfo">
+    <div>
+      © <span id="year"></span> Projeto Pérola Azul — Fundo do Mar. <a href="#top" class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Voltar ao topo</a>
+    </div>
+  </footer>
+  <!-- MODAL DE RECONHECIMENTO FACIAL -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+
+<script defer src="script.js"></script>
+</body>
+</html>

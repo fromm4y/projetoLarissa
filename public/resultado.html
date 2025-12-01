@@ -1,0 +1,207 @@
+<!-- Página Resultado - Estilo Oceandria Refeito -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resultado - Emoção Oceânica</title>
+  <style>
+/* ===================== VARIÁVEIS DE TEMA ===================== */
+:root{
+  --bg:#c5d5f6; 
+  --card:#ffffff;
+  --muted:#5b6f7a;
+  --accent:#ff6782;
+  --accent-2:#ff94b0;
+  --text:#013640;
+  --glass: rgba(255,255,255,0.55);
+  --shadow: 0 6px 18px rgba(0,60,80,0.1);
+  --radius:14px;
+}
+
+.dark {
+  --bg:#061045;
+  --card:#681b48;
+  --muted:#b8c4d1;
+  --accent:#ff79a8;
+  --accent-2:#db4b80;
+  --text:#eef9ff;
+  --glass: rgba(255,255,255,0.06);
+  --shadow: 0 6px 22px rgba(255,112,162,0.25);
+}
+
+/* ===================== RESET ===================== */
+*{box-sizing:border-box; margin:0; padding:0}
+html, body{height:100%}
+body{
+  font-family:Inter, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, var(--bg) 0%, #fdfaff 65%);
+  color:var(--text);
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  transition: background .35s ease, color .35s ease;
+}
+
+/* ===================== HEADER ===================== */
+header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(90deg, rgba(255,154,185,0.45), rgba(255,255,255,0.12));
+  box-shadow:var(--shadow);
+  padding:14px 20px;
+  text-align:center;
+}
+header h1{
+  font-size:1.8rem;
+  font-weight:800;
+}
+
+/* ===================== MAIN ===================== */
+main{
+  max-width:780px;
+  margin:40px auto;
+  padding:28px;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid rgba(0,0,0,0.05);
+  text-align:center;
+  transition:background .35s ease, color .35s ease, box-shadow .35s ease;
+}
+
+main h2{
+  font-size:2rem;
+  margin-bottom:12px;
+  font-weight:800;
+}
+
+main p{
+  color:var(--muted);
+  margin-bottom:20px;
+  font-size:1.1rem;
+}
+
+#imagem{
+  width:100%; max-width:420px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:2px solid var(--accent-2);
+  margin:0 auto 24px auto;
+  display:block;
+  transition: all 0.3s ease;
+}
+
+.btn{
+  background:var(--accent);
+  color:#fff;
+  padding:12px 22px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:700;
+  font-size:1rem;
+  box-shadow:0 6px 14px rgba(255,103,130,0.25);
+  transition:transform .12s ease, background .35s ease, box-shadow .35s ease;
+}
+.btn:active{transform:translateY(1px);}
+
+/* ===================== FOOTER ===================== */
+footer{
+  margin-top:40px;
+  padding:18px;
+  text-align:center;
+  color:var(--muted);
+  font-size:0.95rem;
+  transition:color .35s ease;
+}
+
+/* ===================== DARK MODE GRADIENT & TRANSIÇÃO ===================== */
+body.dark{
+  background: var(--bg);
+}
+.dark main{
+  background:var(--card);
+  box-shadow:var(--shadow);
+}
+.dark #imagem{
+  border-color:var(--accent-2);
+}
+
+/* ===================== ANIMAÇÃO ===================== */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(6px)}
+  to{opacity:1; transform:none}
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:900px){
+  main{padding:20px; margin:30px auto;}
+  #imagem{max-width:100%;}
+}
+@media (max-width:520px){
+  .btn{padding:10px 16px; font-size:0.95rem;}
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Resultado da Emoção 🌊</h1>
+  </div>
+</header>
+
+<main>
+  <h2 id="emocao"></h2>
+  <p id="confianca"></p>
+
+  <img id="imagem" alt="Imagem da emoção oceânica" />
+
+  <button class="btn" onclick="voltar()">⬅️ Voltar</button>
+</main>
+
+<footer>
+  Projeto Pérola Azul © <span id="ano"></span>
+</footer>
+
+<script>
+const imagens = {
+  feliz: ["static/ondas_feliz/1.png", "static/ondas_feliz/2.png"],
+  triste: ["static/ondas_triste/1.png", "static/ondas_triste/2.png"],
+  neutro: ["static/ondas_neutro/1.png", "static/ondas_neutro/2.png"]
+};
+
+const map = {
+  happy: "feliz",
+  sad: "triste",
+  neutral: "neutro",
+  angry: "triste",
+  fearful: "triste",
+  disgusted: "triste",
+  surprised: "feliz"
+};
+
+function getParam(n){ return new URLSearchParams(window.location.search).get(n); }
+function rand(list){ return list[Math.floor(Math.random()*list.length)]; }
+
+const emocaoOriginal = getParam("emocao") || "neutral";
+const conf = getParam("conf") || "0";
+const traduzida = map[emocaoOriginal] || "nenhuma";
+
+document.getElementById("emocao").innerText = traduzida.charAt(0).toUpperCase()+traduzida.slice(1);
+document.getElementById("confianca").innerText = `Confiança: ${conf}%`;
+
+if(imagens[traduzida]){
+  document.getElementById("imagem").src = rand(imagens[traduzida]);
+} else {
+  document.getElementById("imagem").style.display = "none";
+}
+
+function voltar(){ window.location.href = "index.html"; }
+
+document.getElementById("ano").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
